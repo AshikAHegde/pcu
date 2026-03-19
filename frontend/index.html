@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaple Sarkar MahaDBT - Scholarship Portal</title>
+  <meta name="description" content="MahaDBT Scholarship Application Portal - Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="logo-area">
+        <div class="logo-circle">M</div>
+        <div class="logo-circle secondary">G</div>
+      </div>
+      <div class="header-title">
+        <h1>Aaple Sarkar MahaDBT</h1>
+        <p>Direct Benefit Transfer - Government of Maharashtra</p>
+      </div>
+      <div class="header-right">
+        <span class="lang-btn">मराठी</span>
+        <span class="lang-btn active">English</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">New Application</a></li>
+      <li><a href="#">Track Application</a></li>
+      <li><a href="#">Schemes</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- BODY WRAPPER -->
+  <div class="body-wrapper">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>Application Menu</h3>
+        <ul class="sidebar-menu">
+          <li class="active" data-step="0">Personal Information</li>
+          <li data-step="1">Address Details</li>
+          <li data-step="2">Income & Domicile</li>
+          <li data-step="3">Education Details</li>
+          <li data-step="4">Hostel & Additional</li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <h3>Scheme Info</h3>
+        <p class="scheme-name">Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)</p>
+        <p class="scheme-id">ID: EBC_DTE</p>
+      </div>
+      <div class="sidebar-box">
+        <h3>Documents Required</h3>
+        <ul class="doc-list" id="docChecklist"></ul>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+      <div class="scheme-banner">
+        <h2>Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)</h2>
+        <p>Directorate of Technical Education | Government of Maharashtra</p>
+      </div>
+
+      <!-- PROGRESS TRACKER -->
+      <div class="progress-tracker">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="steps">
+          <div class="step active" data-step="0">
+            <div class="step-circle">1</div>
+            <span>Personal Info</span>
+          </div>
+          <div class="step" data-step="1">
+            <div class="step-circle">2</div>
+            <span>Address</span>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-circle">3</div>
+            <span>Income & Domicile</span>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle">4</div>
+            <span>Education</span>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-circle">5</div>
+            <span>Hostel & Extra</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 0: PERSONAL INFO -->
+      <section class="form-section active" id="step-0">
+        <h3 class="section-title">Personal Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="personal_full_name" data-section="personal" data-field="full_name" placeholder="Enter full name">
+          </div>
+          <div class="form-group">
+            <label>Name as per SSC <span class="req">*</span></label>
+            <input type="text" id="personal_name_ssc" data-section="personal" data-field="name_ssc" placeholder="Name on SSC marksheet">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="personal_mobile" data-section="personal" data-field="mobile" placeholder="10-digit mobile" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" id="personal_email" data-section="personal" data-field="email" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label>Date of Birth <span class="req">*</span></label>
+            <input type="date" id="personal_dob" data-section="personal" data-field="dob">
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <select id="personal_gender" data-section="personal" data-field="gender">
+              <option value="">-- Select --</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Religion <span class="req">*</span></label>
+            <select id="personal_religion" data-section="personal" data-field="religion">
+              <option value="">-- Select --</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Muslim">Muslim</option>
+              <option value="Christian">Christian</option>
+              <option value="Buddhist">Buddhist</option>
+              <option value="Jain">Jain</option>
+              <option value="Sikh">Sikh</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Marital Status <span class="req">*</span></label>
+            <select id="personal_marital_status" data-section="personal" data-field="marital_status">
+              <option value="">-- Select --</option>
+              <option value="Single">Single</option>
+              <option value="Married">Married</option>
+              <option value="Divorced">Divorced</option>
+              <option value="Widowed">Widowed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Caste Category <span class="req">*</span></label>
+            <select id="caste_category" data-section="caste" data-field="category">
+              <option value="">-- Select --</option>
+              <option value="Open/EBC">Open / EBC</option>
+              <option value="OBC">OBC</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+              <option value="VJNT">VJ/NT</option>
+              <option value="SBC">SBC</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-next" onclick="nextStep(0)">Save & Next →</button>
+        </div>
+      </section>
+
+      <!-- STEP 1: ADDRESS -->
+      <section class="form-section" id="step-1">
+        <h3 class="section-title">Permanent Address</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Address <span class="req">*</span></label>
+            <textarea id="perm_address" data-section="address.permanent" data-field="address" placeholder="Full address" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>State <span class="req">*</span></label>
+            <select id="perm_state" data-section="address.permanent" data-field="state">
+              <option value="">-- Select --</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Goa">Goa</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>District <span class="req">*</span></label>
+            <input type="text" id="perm_district" data-section="address.permanent" data-field="district" placeholder="District">
+          </div>
+          <div class="form-group">
+            <label>Taluka <span class="req">*</span></label>
+            <input type="text" id="perm_taluka" data-section="address.permanent" data-field="taluka" placeholder="Taluka">
+          </div>
+          <div class="form-group">
+            <label>Village/City <span class="req">*</span></label>
+            <input type="text" id="perm_village" data-section="address.permanent" data-field="village" placeholder="Village or City">
+          </div>
+          <div class="form-group">
+            <label>Pincode <span class="req">*</span></label>
+            <input type="text" id="perm_pincode" data-section="address.permanent" data-field="pincode" placeholder="6-digit pincode" maxlength="6">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Correspondence Address</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>
+              <input type="checkbox" id="same_as_perm" data-section="address.correspondence" data-field="same_as_permanent" onchange="toggleCorrespondence(this)">
+              Same as Permanent Address
+            </label>
+          </div>
+        </div>
+        <div id="corrAddressFields">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>Address <span class="req">*</span></label>
+              <textarea id="corr_address" data-section="address.correspondence" data-field="address" placeholder="Full address" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>State <span class="req">*</span></label>
+              <input type="text" id="corr_state" data-section="address.correspondence" data-field="state" placeholder="State">
+            </div>
+            <div class="form-group">
+              <label>District <span class="req">*</span></label>
+              <input type="text" id="corr_district" data-section="address.correspondence" data-field="district" placeholder="District">
+            </div>
+            <div class="form-group">
+              <label>Pincode <span class="req">*</span></label>
+              <input type="text" id="corr_pincode" data-section="address.correspondence" data-field="pincode" placeholder="Pincode" maxlength="6">
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-prev" onclick="prevStep(1)">← Previous</button>
+          <button class="btn btn-next" onclick="nextStep(1)">Save & Next →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: INCOME & DOMICILE -->
+      <section class="form-section" id="step-2">
+        <h3 class="section-title">Income Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Do you have Income Certificate? <span class="req">*</span></label>
+            <select id="income_has_cert" data-section="income" data-field="has_income_certificate" onchange="toggleIncomeCert(this)">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Annual Family Income (₹) <span class="req">*</span></label>
+            <input type="number" id="income_family_income" data-section="income" data-field="family_income" placeholder="e.g. 500000">
+          </div>
+          <div class="form-group income-cert-field" style="display:none">
+            <label>Income Certificate No. <span class="req">*</span></label>
+            <input type="text" id="income_cert_no" data-section="income" data-field="income_certificate_no" placeholder="Certificate number">
+          </div>
+          <div class="form-group income-cert-field" style="display:none">
+            <label>Barcode <span class="req">*</span></label>
+            <input type="text" id="income_barcode" data-section="income" data-field="barcode" placeholder="Barcode or G-number">
+          </div>
+          <div class="form-group income-cert-field" style="display:none">
+            <label>Issuing Authority <span class="req">*</span></label>
+            <input type="text" id="income_issuer" data-section="income" data-field="issuing_authority" placeholder="e.g. Tahsildar">
+          </div>
+          <div class="form-group income-cert-field" style="display:none">
+            <label>Issue Date <span class="req">*</span></label>
+            <input type="date" id="income_issue_date" data-section="income" data-field="issue_date">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Domicile Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Are you a Maharashtra Domicile? <span class="req">*</span></label>
+            <select id="domicile_is" data-section="domicile" data-field="is_domicile">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Do you have Domicile Certificate? <span class="req">*</span></label>
+            <select id="domicile_has_cert" data-section="domicile" data-field="has_domicile_certificate" onchange="toggleDomicileCert(this)">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group domicile-cert-field" style="display:none">
+            <label>Domicile Certificate No. <span class="req">*</span></label>
+            <input type="text" id="domicile_cert_no" data-section="domicile" data-field="domicile_certificate_no" placeholder="Certificate number">
+          </div>
+          <div class="form-group domicile-cert-field" style="display:none">
+            <label>Relationship Type <span class="req">*</span></label>
+            <select id="domicile_relation" data-section="domicile" data-field="relationship_type">
+              <option value="">-- Select --</option>
+              <option value="Self">Self</option>
+              <option value="Father">Father</option>
+              <option value="Mother">Mother</option>
+            </select>
+          </div>
+          <div class="form-group domicile-cert-field" style="display:none">
+            <label>Issuing Authority <span class="req">*</span></label>
+            <input type="text" id="domicile_issuer" data-section="domicile" data-field="issuing_authority" placeholder="e.g. Tahsildar">
+          </div>
+          <div class="form-group domicile-cert-field" style="display:none">
+            <label>Issue Date <span class="req">*</span></label>
+            <input type="date" id="domicile_issue_date" data-section="domicile" data-field="issue_date">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Eligibility</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Are you Salaried? <span class="req">*</span></label>
+            <select id="elig_salaried" data-section="eligibility" data-field="is_salaried">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Any Disability? <span class="req">*</span></label>
+            <select id="elig_disability" data-section="eligibility" data-field="disability">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Parent / Guardian Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Is Father Alive? <span class="req">*</span></label>
+            <select id="parent_father_alive" data-section="parents" data-field="father_alive">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Father's Name <span class="req">*</span></label>
+            <input type="text" id="parent_father_name" data-section="parents" data-field="father_name" placeholder="Father's full name">
+          </div>
+          <div class="form-group">
+            <label>Is Father Salaried? <span class="req">*</span></label>
+            <select id="parent_father_salaried" data-section="parents" data-field="father_salaried">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Father's Occupation <span class="req">*</span></label>
+            <input type="text" id="parent_father_occ" data-section="parents" data-field="father_occupation" placeholder="Occupation">
+          </div>
+          <div class="form-group">
+            <label>Is Mother Alive? <span class="req">*</span></label>
+            <select id="parent_mother_alive" data-section="parents" data-field="mother_alive">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mother's Name <span class="req">*</span></label>
+            <input type="text" id="parent_mother_name" data-section="parents" data-field="mother_name" placeholder="Mother's full name">
+          </div>
+          <div class="form-group">
+            <label>Is Mother Salaried? <span class="req">*</span></label>
+            <select id="parent_mother_salaried" data-section="parents" data-field="mother_salaried">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-prev" onclick="prevStep(2)">← Previous</button>
+          <button class="btn btn-next" onclick="nextStep(2)">Save & Next →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: EDUCATION -->
+      <section class="form-section" id="step-3">
+        <h3 class="section-title">SSC Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>SSC Percentage <span class="req">*</span></label>
+            <input type="number" id="ssc_percentage" data-section="education.ssc" data-field="percentage" placeholder="e.g. 85.5" step="0.1">
+          </div>
+          <div class="form-group">
+            <label>SSC Board <span class="req">*</span></label>
+            <input type="text" id="ssc_board" data-section="education.ssc" data-field="board" placeholder="e.g. Maharashtra State Board">
+          </div>
+          <div class="form-group">
+            <label>SSC Passing Year <span class="req">*</span></label>
+            <input type="number" id="ssc_year" data-section="education.ssc" data-field="passing_year" placeholder="e.g. 2019">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">HSC Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>HSC Percentage <span class="req">*</span></label>
+            <input type="number" id="hsc_percentage" data-section="education.hsc" data-field="percentage" placeholder="e.g. 78.2" step="0.1">
+          </div>
+          <div class="form-group">
+            <label>HSC Board <span class="req">*</span></label>
+            <input type="text" id="hsc_board" data-section="education.hsc" data-field="board" placeholder="e.g. Maharashtra State Board">
+          </div>
+          <div class="form-group">
+            <label>HSC Passing Year <span class="req">*</span></label>
+            <input type="number" id="hsc_year" data-section="education.hsc" data-field="passing_year" placeholder="e.g. 2021">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Current Course Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Course Name <span class="req">*</span></label>
+            <input type="text" id="cur_course" data-section="education.current" data-field="course_name" placeholder="e.g. B.Tech Computer Science">
+          </div>
+          <div class="form-group">
+            <label>College Name <span class="req">*</span></label>
+            <input type="text" id="cur_college" data-section="education.current" data-field="college_name" placeholder="e.g. PICT Pune">
+          </div>
+          <div class="form-group">
+            <label>Year of Study <span class="req">*</span></label>
+            <select id="cur_year" data-section="education.current" data-field="year_of_study">
+              <option value="">-- Select --</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>CET Score <span class="req">*</span></label>
+            <input type="number" id="cur_cet" data-section="education.current" data-field="cet_score" placeholder="e.g. 142">
+          </div>
+          <div class="form-group">
+            <label>Result <span class="req">*</span></label>
+            <select id="cur_result" data-section="education.current" data-field="result">
+              <option value="">-- Select --</option>
+              <option value="Pass">Pass</option>
+              <option value="Fail">Fail</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fees Paid (₹) <span class="req">*</span></label>
+            <input type="number" id="cur_fees" data-section="education.current" data-field="fees_paid" placeholder="Total fees paid">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-prev" onclick="prevStep(3)">← Previous</button>
+          <button class="btn btn-next" onclick="nextStep(3)">Save & Next →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: HOSTEL & ADDITIONAL -->
+      <section class="form-section" id="step-4">
+        <h3 class="section-title">Hostel Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Hostel Type <span class="req">*</span></label>
+            <select id="hostel_type" data-section="hostel" data-field="type">
+              <option value="">-- Select --</option>
+              <option value="Day Scholar">Day Scholar</option>
+              <option value="Government Hostel">Government Hostel</option>
+              <option value="Private Hostel">Private Hostel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Additional Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Non-Creamy Layer? <span class="req">*</span></label>
+            <select id="add_ncl" data-section="additional" data-field="non_creamy_layer">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Family Beneficiaries (count) <span class="req">*</span></label>
+            <input type="number" id="add_beneficiaries" data-section="additional" data-field="family_beneficiaries" placeholder="e.g. 1" min="0">
+          </div>
+          <div class="form-group">
+            <label>Is this a Renewal? <span class="req">*</span></label>
+            <select id="add_renewal" data-section="additional" data-field="is_renewal" onchange="toggleRenewal(this)">
+              <option value="">-- Select --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group renewal-field" style="display:none">
+            <label>Previous Application ID <span class="req">*</span></label>
+            <input type="text" id="add_prev_id" data-section="additional" data-field="previous_application_id" placeholder="Previous app ID">
+          </div>
+        </div>
+
+        <div class="separator"></div>
+        <h3 class="section-title">Upload Documents</h3>
+        <div class="form-grid" id="docUploadArea"></div>
+
+        <!-- VALIDATION RESULT -->
+        <div id="validationResult" class="validation-box" style="display:none"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-prev" onclick="prevStep(4)">← Previous</button>
+          <button class="btn btn-submit" onclick="submitForm()">Submit Application</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-box">
+      <div class="modal-header" id="modalHeader">Application Result</div>
+      <pre class="modal-body" id="modalBody"></pre>
+      <button class="btn btn-next" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Government of Maharashtra | Aaple Sarkar MahaDBT Portal | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
